@@ -44,7 +44,7 @@ export default function Services() {
       <title>Services — ApexBuild</title>
 
       {/* Page Hero */}
-      <section style={{ paddingTop: '140px', paddingBottom: '80px', position: 'relative' }} className="bg-hero-gradient">
+      <section id="services" style={{ paddingTop: '140px', paddingBottom: '80px', position: 'relative' }} className="bg-hero-gradient">
         <div className="container">
           <AnimatedSection>
             <span className="section-label">Services</span>
@@ -62,33 +62,48 @@ export default function Services() {
       {/* Service Cards */}
       <section className="section-padding">
         <div className="container">
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
+          <motion.div 
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: false, margin: '-100px' }}
+            variants={{
+              visible: { transition: { staggerChildren: 0.15 } }
+            }}
+            style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}
+          >
             {services.map((svc, i) => (
-              <AnimatedSection key={svc.title} delay={i * 0.1}>
-                <div className="glass-card card-hover" style={{ padding: 'clamp(2rem, 4vw, 3rem)', display: 'grid', gridTemplateColumns: 'auto 1fr auto', gap: '2rem', alignItems: 'start' }}>
-                  <div style={{ width: '64px', height: '64px', background: 'rgba(229,9,20,0.1)', borderRadius: '16px', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+              <motion.div 
+                key={svc.title}
+                variants={{
+                  hidden: { opacity: 0, y: 30 },
+                  visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] } }
+                }}
+              >
+                <div className="glass-card card-hover service-card-grid" style={{ padding: 'clamp(2rem, 4vw, 3rem)', gap: '2rem', alignItems: 'start', position: 'relative', overflow: 'hidden' }}>
+                  <div style={{ position: 'absolute', top: 0, left: 0, width: '4px', height: '100%', background: 'var(--color-accent)', opacity: 0.3 }} />
+                  <div style={{ width: '64px', height: '64px', background: 'rgba(229,9,20,0.1)', borderRadius: '16px', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, border: '1px solid rgba(229,9,20,0.2)' }}>
                     <svc.icon size={32} color="var(--color-accent)" />
                   </div>
                   <div>
-                    <h3 style={{ fontSize: '1.4rem', fontWeight: 800, fontFamily: 'var(--font-heading)', marginBottom: '0.75rem' }}>{svc.title}</h3>
-                    <p style={{ color: 'var(--color-text-secondary)', lineHeight: 1.75, marginBottom: '1.25rem', maxWidth: '540px' }}>{svc.desc}</p>
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
+                    <h3 style={{ fontSize: '1.5rem', fontWeight: 800, fontFamily: 'var(--font-heading)', marginBottom: '0.75rem', color: '#fff' }}>{svc.title}</h3>
+                    <p style={{ color: 'var(--color-text-secondary)', lineHeight: 1.75, marginBottom: '1.5rem', maxWidth: '600px', fontSize: '1.05rem' }}>{svc.desc}</p>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>
                       {svc.items.map(item => (
                         <span key={item} style={{
-                          padding: '0.3rem 0.85rem', borderRadius: '20px', fontSize: '0.78rem', fontWeight: 600,
-                          background: 'rgba(229,9,20,0.08)', border: '1px solid rgba(229,9,20,0.2)', color: 'var(--color-accent)',
-                          letterSpacing: '0.02em',
-                        }}>{item}</span>
+                          padding: '0.4rem 1rem', borderRadius: '30px', fontSize: '0.8rem', fontWeight: 700,
+                          background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)', color: 'rgba(255,255,255,0.7)',
+                          letterSpacing: '0.03em', transition: 'all 0.3s ease'
+                        }} className="tag-hover">{item}</span>
                       ))}
                     </div>
                   </div>
-                  <Link to="/contact" className="btn-primary" style={{ flexShrink: 0, whiteSpace: 'nowrap' }}>
-                    Get Started <RiArrowRightLine size={16} />
-                  </Link>
+                  <a href="#contact" className="btn-primary" style={{ flexShrink: 0, whiteSpace: 'nowrap' }}>
+                    Get Started <RiArrowRightLine size={18} />
+                  </a>
                 </div>
-              </AnimatedSection>
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
         </div>
       </section>
 
@@ -103,45 +118,49 @@ export default function Services() {
             </p>
           </AnimatedSection>
 
-          {/* Steps */}
           <div style={{ position: 'relative' }}>
-            {/* Connecting line */}
-            <div style={{
-              position: 'absolute', top: '40px', left: '10%', right: '10%', height: '2px',
-              background: 'linear-gradient(90deg, transparent, var(--color-accent), transparent)',
-              opacity: 0.3,
-              display: 'none', // shown via media query logic below
-            }} />
-
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '1.5rem' }}>
+            <motion.div 
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: false }}
+              variants={{
+                visible: { transition: { staggerChildren: 0.1 } }
+              }}
+              style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '1.5rem' }}
+            >
               {steps.map((step, i) => (
-                <AnimatedSection key={step.step} delay={i * 0.12}>
-                  <motion.div
-                    whileHover={{ y: -8 }}
-                    transition={{ duration: 0.3 }}
-                    style={{ textAlign: 'center', padding: '2rem 1.25rem' }}
-                  >
+                <motion.div 
+                  key={step.step}
+                  variants={{
+                    hidden: { opacity: 0, scale: 0.9 },
+                    visible: { opacity: 1, scale: 1, transition: { duration: 0.6 } }
+                  }}
+                  whileHover={{ y: -12, scale: 1.05 }}
+                  transition={{ duration: 0.3 }}
+                  style={{ textAlign: 'center', padding: '2.5rem 1.5rem', background: 'rgba(255,255,255,0.02)', borderRadius: '20px', border: '1px solid rgba(255,255,255,0.05)' }}
+                >
+                  <div style={{
+                    width: '80px', height: '80px', borderRadius: '50%', margin: '0 auto 1.5rem',
+                    background: 'rgba(229,9,20,0.1)', border: '2px solid rgba(229,9,20,0.3)',
+                    display: 'flex', alignItems: 'center', justifyContent: 'center',
+                    position: 'relative',
+                    boxShadow: '0 0 30px rgba(229,9,20,0.1)'
+                  }}>
+                    <step.icon size={32} color="var(--color-accent)" />
                     <div style={{
-                      width: '72px', height: '72px', borderRadius: '50%', margin: '0 auto 1.25rem',
-                      background: 'rgba(229,9,20,0.1)', border: '2px solid rgba(229,9,20,0.3)',
+                      position: 'absolute', top: '-5px', right: '-5px',
+                      width: '28px', height: '28px', borderRadius: '50%',
+                      background: 'var(--color-accent)', fontSize: '0.75rem', fontWeight: 900, color: '#fff',
                       display: 'flex', alignItems: 'center', justifyContent: 'center',
-                      position: 'relative',
-                    }}>
-                      <step.icon size={28} color="var(--color-accent)" />
-                      <div style={{
-                        position: 'absolute', top: '-8px', right: '-8px',
-                        width: '24px', height: '24px', borderRadius: '50%',
-                        background: 'var(--color-accent)', fontSize: '0.65rem', fontWeight: 800, color: '#fff',
-                        display: 'flex', alignItems: 'center', justifyContent: 'center',
-                        fontFamily: 'var(--font-heading)',
-                      }}>{i + 1}</div>
-                    </div>
-                    <h3 style={{ fontFamily: 'var(--font-heading)', fontWeight: 700, fontSize: '1rem', marginBottom: '0.6rem' }}>{step.title}</h3>
-                    <p style={{ color: 'var(--color-text-secondary)', fontSize: '0.85rem', lineHeight: 1.65 }}>{step.desc}</p>
-                  </motion.div>
-                </AnimatedSection>
+                      fontFamily: 'var(--font-heading)',
+                      boxShadow: '0 4px 10px rgba(229,9,20,0.4)'
+                    }}>{i + 1}</div>
+                  </div>
+                  <h3 style={{ fontFamily: 'var(--font-heading)', fontWeight: 800, fontSize: '1.1rem', marginBottom: '0.75rem', color: '#fff' }}>{step.title}</h3>
+                  <p style={{ color: 'var(--color-text-secondary)', fontSize: '0.9rem', lineHeight: 1.7 }}>{step.desc}</p>
+                </motion.div>
               ))}
-            </div>
+            </motion.div>
           </div>
         </div>
       </section>

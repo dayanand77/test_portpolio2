@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { RiCodeSSlashLine, RiTwitterXLine, RiLinkedinLine, RiGithubLine, RiInstagramLine } from 'react-icons/ri'
+import { RiCodeSSlashLine, RiTwitterFill, RiLinkedinLine, RiGithubLine, RiInstagramLine } from 'react-icons/ri'
 import { HiMail, HiPhone, HiLocationMarker } from 'react-icons/hi'
 
 const footerLinks = {
@@ -24,7 +24,7 @@ const footerLinks = {
 }
 
 const socials = [
-  { icon: RiTwitterXLine, href: '#', label: 'Twitter' },
+  { icon: RiTwitterFill, href: '#', label: 'Twitter' },
   { icon: RiLinkedinLine, href: '#', label: 'LinkedIn' },
   { icon: RiGithubLine, href: '#', label: 'GitHub' },
   { icon: RiInstagramLine, href: '#', label: 'Instagram' },

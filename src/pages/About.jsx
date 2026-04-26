@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { motion } from 'framer-motion'
 import AnimatedSection from '../components/AnimatedSection'
 import { RiArrowRightLine, RiUserLine, RiTeamLine, RiAwardLine, RiGlobalLine } from 'react-icons/ri'
 
@@ -33,129 +33,174 @@ export default function About() {
       <title>About — ApexBuild</title>
 
       {/* Page Hero */}
-      <section style={{ paddingTop: '140px', paddingBottom: '80px', position: 'relative' }} className="bg-hero-gradient">
-        <div className="container">
+      <section id="about" style={{ paddingTop: '160px', paddingBottom: '100px', position: 'relative', overflow: 'hidden' }}>
+        <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '100%', background: 'radial-gradient(circle at 50% 0%, rgba(229,9,20,0.08) 0%, transparent 60%)', zIndex: 0 }} />
+        <div className="container" style={{ position: 'relative', zIndex: 1 }}>
           <AnimatedSection>
-            <span className="section-label">Who We Are</span>
-            <h1 style={{ fontSize: 'clamp(2.5rem, 6vw, 4.5rem)', fontWeight: 900, maxWidth: '700px', lineHeight: 1.08 }}>
-              Building the future, <span style={{ color: 'var(--color-accent)' }}>one product</span> at a time
+            <span className="section-label">Our Story</span>
+            <h1 style={{ fontSize: 'clamp(3rem, 8vw, 5rem)', fontWeight: 900, maxWidth: '800px', lineHeight: 1, letterSpacing: '-0.04em' }}>
+              Building software with <span className="text-gradient-red">Purpose</span> and <span className="text-gradient-red">Scale</span>
             </h1>
-            <p style={{ color: 'var(--color-text-secondary)', fontSize: '1.1rem', maxWidth: '560px', marginTop: '1.25rem', lineHeight: 1.7 }}>
+            <p style={{ color: 'var(--color-text-secondary)', fontSize: '1.25rem', maxWidth: '600px', marginTop: '2rem', lineHeight: 1.6, fontWeight: 500 }}>
               ApexBuild is a full-service digital project studio. We partner with startups and enterprises to design, build, and scale exceptional software products.
             </p>
           </AnimatedSection>
         </div>
-        <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: '100px', background: 'linear-gradient(transparent, var(--color-bg-primary))', pointerEvents: 'none' }} />
       </section>
 
       {/* Mission & Vision */}
-      <section className="section-padding">
+      <section className="section-padding" style={{ background: 'var(--color-bg-secondary)' }}>
         <div className="container">
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '2rem', marginBottom: '80px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '3rem', marginBottom: '100px' }}>
             {[
               { label: 'Our Mission', text: 'To democratize access to world-class software engineering by partnering with visionary companies and helping them build products that matter — with speed, craft, and intention.' },
               { label: 'Our Vision', text: 'A world where every bold idea has access to the engineering talent and product expertise it deserves. We believe great software should not be a privilege of only the largest companies.' },
             ].map(({ label, text }) => (
               <AnimatedSection key={label}>
-                <div className="glass-card" style={{ padding: '2.5rem', height: '100%', position: 'relative', overflow: 'hidden' }}>
-                  <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '2px', background: 'linear-gradient(90deg, var(--color-accent), transparent)' }} />
-                  <span className="section-label" style={{ marginBottom: '1rem' }}>{label}</span>
-                  <p style={{ color: 'rgba(255,255,255,0.8)', fontSize: '1rem', lineHeight: 1.8 }}>{text}</p>
+                <div className="glass-card" style={{ padding: '3.5rem 2.5rem', height: '100%', position: 'relative', overflow: 'hidden', borderLeft: '4px solid var(--color-accent)' }}>
+                  <span className="section-label" style={{ marginBottom: '1.5rem', fontSize: '0.75rem' }}>{label}</span>
+                  <p style={{ color: '#fff', fontSize: '1.15rem', lineHeight: 1.8, fontWeight: 500 }}>{text}</p>
                 </div>
               </AnimatedSection>
             ))}
           </div>
 
           {/* Values */}
-          <AnimatedSection>
-            <h2 style={{ fontSize: 'clamp(2rem, 4vw, 2.5rem)', fontWeight: 800, marginBottom: '2.5rem', textAlign: 'center' }}>Our Core Values</h2>
+          <AnimatedSection style={{ textAlign: 'center', marginBottom: '4rem' }}>
+            <span className="section-label" style={{ justifyContent: 'center' }}>Foundations</span>
+            <h2 style={{ fontSize: 'clamp(2.5rem, 5vw, 3rem)', fontWeight: 900 }}>Our Core Values</h2>
           </AnimatedSection>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))', gap: '1.5rem' }}>
+          
+          <motion.div 
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: false }}
+            variants={{ visible: { transition: { staggerChildren: 0.1 } } }}
+            style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '2rem' }}
+          >
             {values.map((v, i) => (
-              <AnimatedSection key={v.title} delay={i * 0.1}>
-                <div className="glass-card card-hover" style={{ padding: '2rem', textAlign: 'center' }}>
-                  <div style={{ width: '52px', height: '52px', background: 'rgba(229,9,20,0.1)', borderRadius: '12px', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1rem' }}>
-                    <v.icon size={24} color="var(--color-accent)" />
+              <motion.div 
+                key={v.title}
+                variants={{
+                  hidden: { opacity: 0, y: 20 },
+                  visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] } }
+                }}
+              >
+                <div className="glass-card card-hover" style={{ padding: '2.5rem', textAlign: 'center', height: '100%' }}>
+                  <div style={{ width: '64px', height: '64px', background: 'rgba(229,9,20,0.1)', borderRadius: '16px', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1.5rem', border: '1px solid rgba(229,9,20,0.2)' }}>
+                    <v.icon size={28} color="var(--color-accent)" />
                   </div>
-                  <h3 style={{ fontFamily: 'var(--font-heading)', fontWeight: 700, marginBottom: '0.5rem' }}>{v.title}</h3>
-                  <p style={{ color: 'var(--color-text-secondary)', fontSize: '0.9rem', lineHeight: 1.6 }}>{v.desc}</p>
+                  <h3 style={{ fontFamily: 'var(--font-heading)', fontWeight: 800, fontSize: '1.25rem', marginBottom: '1rem', color: '#fff' }}>{v.title}</h3>
+                  <p style={{ color: 'var(--color-text-secondary)', fontSize: '1rem', lineHeight: 1.7 }}>{v.desc}</p>
                 </div>
-              </AnimatedSection>
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
         </div>
       </section>
 
       {/* Team */}
-      <section className="section-padding" style={{ background: 'rgba(255,255,255,0.01)', borderTop: '1px solid rgba(255,255,255,0.05)' }}>
+      <section className="section-padding">
         <div className="container">
-          <AnimatedSection style={{ textAlign: 'center', marginBottom: '3.5rem' }}>
+          <AnimatedSection style={{ textAlign: 'center', marginBottom: '5rem' }}>
             <span className="section-label" style={{ justifyContent: 'center' }}>The Team</span>
-            <h2 style={{ fontSize: 'clamp(2rem, 4vw, 2.75rem)', fontWeight: 800 }}>People behind the craft</h2>
+            <h2 style={{ fontSize: 'clamp(2.5rem, 5vw, 3.5rem)', fontWeight: 900 }}>People behind the craft</h2>
           </AnimatedSection>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1.5rem' }}>
+          
+          <motion.div 
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: false }}
+            variants={{ visible: { transition: { staggerChildren: 0.08 } } }}
+            style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '2rem' }}
+          >
             {team.map((member, i) => (
-              <AnimatedSection key={member.name} delay={i * 0.08}>
-                <div className="glass-card card-hover" style={{ padding: '2rem', textAlign: 'center' }}>
+              <motion.div 
+                key={member.name}
+                variants={{
+                  hidden: { opacity: 0, scale: 0.95 },
+                  visible: { opacity: 1, scale: 1, transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] } }
+                }}
+              >
+                <div className="glass-card card-hover" style={{ padding: '3rem 2rem', textAlign: 'center' }}>
                   <div style={{
-                    width: '72px', height: '72px', borderRadius: '50%',
+                    width: '88px', height: '88px', borderRadius: '50%',
                     background: 'linear-gradient(135deg, var(--color-accent) 0%, #800408 100%)',
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    margin: '0 auto 1.25rem',
-                    fontSize: '1.2rem', fontWeight: 800, color: '#fff',
+                    margin: '0 auto 1.5rem',
+                    fontSize: '1.5rem', fontWeight: 900, color: '#fff',
                     fontFamily: 'var(--font-heading)',
+                    boxShadow: '0 8px 24px rgba(229,9,20,0.3)'
                   }}>
                     {member.initial}
                   </div>
-                  <h3 style={{ fontFamily: 'var(--font-heading)', fontWeight: 700, marginBottom: '0.25rem' }}>{member.name}</h3>
-                  <div style={{ color: 'var(--color-accent)', fontSize: '0.8rem', fontWeight: 600, marginBottom: '0.75rem', letterSpacing: '0.03em' }}>{member.role}</div>
-                  <p style={{ color: 'var(--color-text-secondary)', fontSize: '0.875rem', lineHeight: 1.65 }}>{member.bio}</p>
+                  <h3 style={{ fontFamily: 'var(--font-heading)', fontWeight: 800, fontSize: '1.2rem', marginBottom: '0.5rem', color: '#fff' }}>{member.name}</h3>
+                  <div style={{ color: 'var(--color-accent)', fontSize: '0.85rem', fontWeight: 800, marginBottom: '1.25rem', letterSpacing: '0.1em', textTransform: 'uppercase' }}>{member.role}</div>
+                  <p style={{ color: 'var(--color-text-secondary)', fontSize: '0.95rem', lineHeight: 1.7 }}>{member.bio}</p>
                 </div>
-              </AnimatedSection>
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
         </div>
       </section>
 
       {/* Timeline */}
-      <section className="section-padding">
+      <section className="section-padding" style={{ background: 'var(--color-bg-secondary)' }}>
         <div className="container">
-          <AnimatedSection style={{ textAlign: 'center', marginBottom: '3.5rem' }}>
-            <span className="section-label" style={{ justifyContent: 'center' }}>Our Journey</span>
-            <h2 style={{ fontSize: 'clamp(2rem, 4vw, 2.75rem)', fontWeight: 800 }}>From idea to industry leader</h2>
+          <AnimatedSection style={{ textAlign: 'center', marginBottom: '5rem' }}>
+            <span className="section-label" style={{ justifyContent: 'center' }}>History</span>
+            <h2 style={{ fontSize: 'clamp(2.5rem, 5vw, 3.5rem)', fontWeight: 900 }}>Our Journey</h2>
           </AnimatedSection>
-          <div style={{ maxWidth: '700px', margin: '0 auto', position: 'relative' }}>
-            <div style={{ position: 'absolute', left: '24px', top: 0, bottom: 0, width: '2px', background: 'linear-gradient(180deg, var(--color-accent) 0%, rgba(229,9,20,0.1) 100%)', borderRadius: '1px' }} />
-            {timeline.map((item, i) => (
-              <AnimatedSection key={item.year} delay={i * 0.1}>
-                <div style={{ display: 'flex', gap: '2rem', marginBottom: '2.5rem', position: 'relative' }}>
+          
+          <div style={{ maxWidth: '800px', margin: '0 auto', position: 'relative' }}>
+            <div style={{ position: 'absolute', left: '28px', top: 0, bottom: 0, width: '2px', background: 'linear-gradient(180deg, var(--color-accent) 0%, rgba(229,9,20,0.05) 100%)' }} />
+            
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: false }}
+              variants={{ visible: { transition: { staggerChildren: 0.1 } } }}
+            >
+              {timeline.map((item, i) => (
+                <motion.div 
+                  key={item.year}
+                  variants={{
+                    hidden: { opacity: 0, x: -20 },
+                    visible: { opacity: 1, x: 0, transition: { duration: 0.6 } }
+                  }}
+                  style={{ display: 'flex', gap: '3rem', marginBottom: '3.5rem', position: 'relative' }}
+                >
                   <div style={{
-                    width: '48px', height: '48px', borderRadius: '50%', flexShrink: 0,
+                    width: '56px', height: '56px', borderRadius: '50%', flexShrink: 0,
                     background: 'var(--color-accent)', display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    fontSize: '0.7rem', fontWeight: 800, color: '#fff', position: 'relative', zIndex: 1,
+                    fontSize: '0.85rem', fontWeight: 900, color: '#fff', position: 'relative', zIndex: 1,
+                    boxShadow: '0 0 20px rgba(229,9,20,0.4)',
+                    fontFamily: 'var(--font-heading)'
                   }}>{item.year}</div>
-                  <div style={{ paddingTop: '0.5rem' }}>
-                    <h3 style={{ fontFamily: 'var(--font-heading)', fontWeight: 700, marginBottom: '0.4rem' }}>{item.event}</h3>
-                    <p style={{ color: 'var(--color-text-secondary)', fontSize: '0.9rem', lineHeight: 1.65 }}>{item.desc}</p>
+                  <div style={{ paddingTop: '0.75rem' }}>
+                    <h3 style={{ fontFamily: 'var(--font-heading)', fontWeight: 800, fontSize: '1.25rem', marginBottom: '0.5rem', color: '#fff' }}>{item.event}</h3>
+                    <p style={{ color: 'var(--color-text-secondary)', fontSize: '1rem', lineHeight: 1.75 }}>{item.desc}</p>
                   </div>
-                </div>
-              </AnimatedSection>
-            ))}
+                </motion.div>
+              ))}
+            </motion.div>
           </div>
         </div>
       </section>
 
       {/* CTA */}
-      <section style={{ padding: '80px 0' }}>
+      <section style={{ padding: '120px 0' }}>
         <div className="container" style={{ textAlign: 'center' }}>
           <AnimatedSection>
-            <h2 style={{ fontSize: 'clamp(1.8rem, 4vw, 2.5rem)', fontWeight: 800, marginBottom: '1rem' }}>
-              Want to work with us?
+            <h2 style={{ fontSize: 'clamp(2.5rem, 5vw, 4rem)', fontWeight: 900, marginBottom: '1.5rem', letterSpacing: '-0.03em' }}>
+              Ready to <span className="text-gradient-red">elevate</span> your project?
             </h2>
-            <p style={{ color: 'var(--color-text-secondary)', marginBottom: '2rem' }}>Let's build something great together.</p>
-            <Link to="/contact" className="btn-primary" style={{ fontSize: '1rem', padding: '1rem 2.5rem' }}>
-              Start a Project <RiArrowRightLine size={18} />
-            </Link>
+            <p style={{ color: 'var(--color-text-secondary)', fontSize: '1.2rem', marginBottom: '3rem', maxWidth: '600px', margin: '0 auto 3rem' }}>
+              Let's join forces and build a digital solution that sets you apart.
+            </p>
+            <a href="#contact" className="btn-primary">
+              Start a Project <RiArrowRightLine size={20} />
+            </a>
           </AnimatedSection>
         </div>
       </section>

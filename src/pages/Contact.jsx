@@ -1,7 +1,7 @@
 import { useState } from 'react'
-import { motion } from 'framer-motion'
+import { motion, AnimatePresence } from 'framer-motion'
 import AnimatedSection from '../components/AnimatedSection'
-import { RiSendPlaneLine, RiMailLine, RiPhoneLine, RiMapPinLine, RiCheckLine, RiTwitterXLine, RiLinkedinLine, RiGithubLine } from 'react-icons/ri'
+import { RiSendPlaneLine, RiMailLine, RiPhoneLine, RiMapPinLine, RiCheckLine, RiTwitterFill, RiLinkedinLine, RiGithubLine, RiArrowRightLine } from 'react-icons/ri'
 
 const contactInfo = [
   { icon: RiMailLine, label: 'Email', value: 'hello@apexbuild.io', href: 'mailto:hello@apexbuild.io' },
@@ -10,7 +10,7 @@ const contactInfo = [
 ]
 
 const socials = [
-  { icon: RiTwitterXLine, href: '#', label: 'Twitter' },
+  { icon: RiTwitterFill, href: '#', label: 'Twitter' },
   { icon: RiLinkedinLine, href: '#', label: 'LinkedIn' },
   { icon: RiGithubLine, href: '#', label: 'GitHub' },
 ]
@@ -37,157 +37,173 @@ export default function Contact() {
       <title>Contact — ApexBuild</title>
 
       {/* Hero */}
-      <section style={{ paddingTop: '140px', paddingBottom: '80px', position: 'relative' }} className="bg-hero-gradient">
-        <div className="container">
+      <section id="contact" style={{ paddingTop: '160px', paddingBottom: '100px', position: 'relative' }}>
+        <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '100%', background: 'radial-gradient(circle at 50% 0%, rgba(229,9,20,0.08) 0%, transparent 60%)', zIndex: 0 }} />
+        <div className="container" style={{ position: 'relative', zIndex: 1 }}>
           <AnimatedSection>
-            <span className="section-label">Get In Touch</span>
-            <h1 style={{ fontSize: 'clamp(2.5rem, 6vw, 4.5rem)', fontWeight: 900, maxWidth: '700px', lineHeight: 1.08 }}>
-              Let's build something <span style={{ color: 'var(--color-accent)' }}>great together</span>
+            <span className="section-label">Contact</span>
+            <h1 style={{ fontSize: 'clamp(3rem, 8vw, 5rem)', fontWeight: 900, maxWidth: '800px', lineHeight: 1, letterSpacing: '-0.04em' }}>
+              Let's Build the <span className="text-gradient-red">Next Big Thing</span>
             </h1>
-            <p style={{ color: 'var(--color-text-secondary)', fontSize: '1.1rem', maxWidth: '520px', marginTop: '1.25rem', lineHeight: 1.7 }}>
+            <p style={{ color: 'var(--color-text-secondary)', fontSize: '1.25rem', maxWidth: '560px', marginTop: '2rem', lineHeight: 1.6, fontWeight: 500 }}>
               Tell us about your project. We'll respond within 24 hours with a plan tailored to your needs.
             </p>
           </AnimatedSection>
         </div>
-        <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: '100px', background: 'linear-gradient(transparent, var(--color-bg-primary))', pointerEvents: 'none' }} />
       </section>
 
       {/* Main Content */}
-      <section style={{ padding: '0 0 100px' }}>
+      <section style={{ padding: '0 0 120px' }}>
         <div className="container">
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '3rem', alignItems: 'start' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '4rem', alignItems: 'start' }}>
 
             {/* Left: Contact Info */}
-            <div>
-              <AnimatedSection>
-                <h2 style={{ fontSize: '1.5rem', fontWeight: 800, fontFamily: 'var(--font-heading)', marginBottom: '2rem' }}>Contact Information</h2>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem', marginBottom: '2.5rem' }}>
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: false }}
+              variants={{ visible: { transition: { staggerChildren: 0.1 } } }}
+            >
+              <motion.div 
+                variants={{
+                  hidden: { opacity: 0, x: -20 },
+                  visible: { opacity: 1, x: 0, transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] } }
+                }}
+              >
+                <h2 style={{ fontSize: '1.75rem', fontWeight: 800, fontFamily: 'var(--font-heading)', marginBottom: '2.5rem', color: '#fff' }}>Connect with us</h2>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem', marginBottom: '3.5rem' }}>
                   {contactInfo.map(({ icon: Icon, label, value, href }) => (
-                    <a key={label} href={href} style={{ textDecoration: 'none', display: 'flex', gap: '1rem', alignItems: 'flex-start', color: 'inherit' }}>
-                      <div style={{ width: '44px', height: '44px', borderRadius: '10px', background: 'rgba(229,9,20,0.1)', border: '1px solid rgba(229,9,20,0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                        <Icon size={20} color="var(--color-accent)" />
+                    <motion.a 
+                      whileHover={{ x: 10 }}
+                      key={label} href={href} style={{ textDecoration: 'none', display: 'flex', gap: '1.25rem', alignItems: 'center', color: 'inherit' }}
+                    >
+                      <div style={{ width: '52px', height: '52px', borderRadius: '14px', background: 'rgba(229,9,20,0.1)', border: '1px solid rgba(229,9,20,0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, boxShadow: '0 0 20px rgba(229,9,20,0.1)' }}>
+                        <Icon size={22} color="var(--color-accent)" />
                       </div>
                       <div>
-                        <div style={{ fontSize: '0.75rem', color: 'var(--color-text-muted)', textTransform: 'uppercase', letterSpacing: '0.08em', fontWeight: 600, marginBottom: '0.25rem' }}>{label}</div>
-                        <div style={{ color: 'rgba(255,255,255,0.85)', fontSize: '0.95rem', lineHeight: 1.5 }}>{value}</div>
+                        <div style={{ fontSize: '0.75rem', color: 'var(--color-accent)', textTransform: 'uppercase', letterSpacing: '0.15em', fontWeight: 800, marginBottom: '0.25rem' }}>{label}</div>
+                        <div style={{ color: '#fff', fontSize: '1rem', fontWeight: 600 }}>{value}</div>
                       </div>
-                    </a>
+                    </motion.a>
                   ))}
                 </div>
 
                 {/* Social */}
-                <div>
-                  <p style={{ color: 'var(--color-text-muted)', fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '1rem' }}>Follow us</p>
-                  <div style={{ display: 'flex', gap: '0.75rem' }}>
+                <div style={{ marginBottom: '3.5rem' }}>
+                  <p style={{ color: 'var(--color-text-muted)', fontSize: '0.85rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.15em', marginBottom: '1.5rem' }}>Social Presence</p>
+                  <div style={{ display: 'flex', gap: '1rem' }}>
                     {socials.map(({ icon: Icon, href, label }) => (
-                      <a key={label} href={href} aria-label={label}
-                        style={{ width: '44px', height: '44px', borderRadius: '10px', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--color-text-secondary)', textDecoration: 'none', transition: 'all 0.3s ease' }}
-                        onMouseEnter={e => { e.currentTarget.style.background = 'rgba(229,9,20,0.12)'; e.currentTarget.style.borderColor = 'var(--color-accent)'; e.currentTarget.style.color = 'var(--color-accent)' }}
-                        onMouseLeave={e => { e.currentTarget.style.background = 'rgba(255,255,255,0.05)'; e.currentTarget.style.borderColor = 'rgba(255,255,255,0.1)'; e.currentTarget.style.color = 'var(--color-text-secondary)' }}
+                      <motion.a 
+                        key={label} href={href} aria-label={label}
+                        whileHover={{ y: -5, background: 'rgba(229,9,20,0.15)', borderColor: 'var(--color-accent)', color: 'var(--color-accent)' }}
+                        style={{ width: '52px', height: '52px', borderRadius: '14px', background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.06)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'rgba(255,255,255,0.6)', textDecoration: 'none', transition: 'all 0.3s ease' }}
                       >
-                        <Icon size={18} />
-                      </a>
+                        <Icon size={22} />
+                      </motion.a>
                     ))}
                   </div>
                 </div>
 
-                {/* Map Placeholder */}
-                <div style={{ marginTop: '2.5rem', borderRadius: '16px', overflow: 'hidden', border: '1px solid rgba(255,255,255,0.08)' }}>
-                  <div style={{
-                    height: '220px',
-                    background: 'linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 100%)',
-                    display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '0.75rem',
-                  }}>
-                    <RiMapPinLine size={36} color="var(--color-accent)" />
-                    <div style={{ color: 'var(--color-text-secondary)', fontSize: '0.9rem', textAlign: 'center', padding: '0 2rem' }}>
-                      340 Pine Street<br />San Francisco, CA 94104
-                    </div>
+                {/* Map Area */}
+                <div className="glass-card" style={{ height: '240px', overflow: 'hidden', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '1rem', background: 'rgba(255,255,255,0.01)', border: '1px solid rgba(255,255,255,0.05)' }}>
+                  <div className="pulse-red" style={{ width: '64px', height: '64px', borderRadius: '50%', background: 'rgba(229,9,20,0.1)', border: '1px solid var(--color-accent)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <RiMapPinLine size={28} color="var(--color-accent)" />
+                  </div>
+                  <div style={{ color: 'var(--color-text-secondary)', fontSize: '1rem', textAlign: 'center', fontWeight: 500 }}>
+                    San Francisco HQ<br />340 Pine Street, CA 94104
                   </div>
                 </div>
-              </AnimatedSection>
-            </div>
+              </motion.div>
+            </motion.div>
 
             {/* Right: Contact Form */}
             <div>
               <AnimatedSection delay={0.1}>
-                <div className="glass-card" style={{ padding: '2.5rem', position: 'relative', overflow: 'hidden' }}>
-                  <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '2px', background: 'linear-gradient(90deg, var(--color-accent), transparent)' }} />
+                <div className="glass-card glow-red-sm" style={{ padding: '3.5rem 2.5rem', position: 'relative' }}>
+                  <div style={{ position: 'absolute', top: 0, left: '10%', right: '10%', height: '2px', background: 'linear-gradient(90deg, transparent, var(--color-accent), transparent)' }} />
 
-                  {submitted ? (
-                    <motion.div
-                      initial={{ opacity: 0, scale: 0.9 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      style={{ textAlign: 'center', padding: '2rem 0' }}
-                    >
-                      <div style={{ width: '72px', height: '72px', borderRadius: '50%', background: 'rgba(34,197,94,0.15)', border: '2px solid rgba(34,197,94,0.4)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1.5rem' }}>
-                        <RiCheckLine size={36} color="#22c55e" />
-                      </div>
-                      <h3 style={{ fontFamily: 'var(--font-heading)', fontWeight: 800, fontSize: '1.5rem', marginBottom: '0.75rem' }}>Message Sent!</h3>
-                      <p style={{ color: 'var(--color-text-secondary)', lineHeight: 1.7 }}>
-                        Thanks for reaching out. We'll review your project details and get back to you within 24 hours.
-                      </p>
-                    </motion.div>
-                  ) : (
-                    <>
-                      <h2 style={{ fontFamily: 'var(--font-heading)', fontWeight: 800, fontSize: '1.5rem', marginBottom: '0.5rem' }}>Tell us about your project</h2>
-                      <p style={{ color: 'var(--color-text-muted)', fontSize: '0.875rem', marginBottom: '2rem' }}>We'll get back to you within 24 hours.</p>
+                  <AnimatePresence mode="wait">
+                    {submitted ? (
+                      <motion.div
+                        key="success"
+                        initial={{ opacity: 0, scale: 0.9 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        exit={{ opacity: 0, scale: 0.9 }}
+                        style={{ textAlign: 'center', padding: '3rem 0' }}
+                      >
+                        <div style={{ width: '80px', height: '80px', borderRadius: '50%', background: 'rgba(34,197,94,0.1)', border: '2px solid #22c55e', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 2rem', boxShadow: '0 0 30px rgba(34,197,94,0.2)' }}>
+                          <RiCheckLine size={40} color="#22c55e" />
+                        </div>
+                        <h3 style={{ fontFamily: 'var(--font-heading)', fontWeight: 900, fontSize: '2rem', marginBottom: '1rem', color: '#fff' }}>Message Received</h3>
+                        <p style={{ color: 'var(--color-text-secondary)', fontSize: '1.1rem', lineHeight: 1.7, maxWidth: '400px', margin: '0 auto' }}>
+                          Thanks for reaching out! We'll review your details and get back to you within 24 hours.
+                        </p>
+                      </motion.div>
+                    ) : (
+                      <motion.div key="form">
+                        <h2 style={{ fontFamily: 'var(--font-heading)', fontWeight: 900, fontSize: '1.75rem', marginBottom: '0.75rem', color: '#fff' }}>Project Brief</h2>
+                        <p style={{ color: 'var(--color-text-muted)', fontSize: '0.95rem', fontWeight: 600, marginBottom: '2.5rem' }}>Fill in the details to start your journey.</p>
 
-                      <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-                        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
-                          <div>
-                            <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 600, color: 'var(--color-text-secondary)', marginBottom: '0.5rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Name *</label>
-                            <input name="name" type="text" placeholder="Alex Rivera" value={form.name} onChange={handleChange} className="form-input" required />
+                        <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+                          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.5rem' }}>
+                            <div>
+                              <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: 800, color: 'var(--color-text-muted)', marginBottom: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.1em' }}>Full Name</label>
+                              <input name="name" type="text" placeholder="John Doe" value={form.name} onChange={handleChange} className="form-input" required />
+                            </div>
+                            <div>
+                              <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: 800, color: 'var(--color-text-muted)', marginBottom: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.1em' }}>Work Email</label>
+                              <input name="email" type="email" placeholder="john@company.com" value={form.email} onChange={handleChange} className="form-input" required />
+                            </div>
                           </div>
+
                           <div>
-                            <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 600, color: 'var(--color-text-secondary)', marginBottom: '0.5rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Email *</label>
-                            <input name="email" type="email" placeholder="alex@company.com" value={form.email} onChange={handleChange} className="form-input" required />
+                            <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: 800, color: 'var(--color-text-muted)', marginBottom: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.1em' }}>Industry / Company</label>
+                            <input name="company" type="text" placeholder="Acme Inc." value={form.company} onChange={handleChange} className="form-input" />
                           </div>
-                        </div>
 
-                        <div>
-                          <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 600, color: 'var(--color-text-secondary)', marginBottom: '0.5rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Company</label>
-                          <input name="company" type="text" placeholder="Your Company" value={form.company} onChange={handleChange} className="form-input" />
-                        </div>
+                          <div>
+                            <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: 800, color: 'var(--color-text-muted)', marginBottom: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.1em' }}>Project Category</label>
+                            <div style={{ position: 'relative' }}>
+                              <select name="service" value={form.service} onChange={handleChange} className="form-input" style={{ cursor: 'pointer', appearance: 'none' }}>
+                                <option value="" style={{ background: '#0a0a0a' }}>Select a category...</option>
+                                {services.map(s => <option key={s} value={s} style={{ background: '#0a0a0a' }}>{s}</option>)}
+                              </select>
+                              <RiArrowRightLine style={{ position: 'absolute', right: '1.25rem', top: '50%', transform: 'translateY(-50%) rotate(90deg)', pointerEvents: 'none', color: 'rgba(255, 255, 255, 0.6)' }} />
+                            </div>
+                          </div>
 
-                        <div>
-                          <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 600, color: 'var(--color-text-secondary)', marginBottom: '0.5rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Service Interested In</label>
-                          <select name="service" value={form.service} onChange={handleChange} className="form-input" style={{ cursor: 'pointer', appearance: 'none' }}>
-                            <option value="" style={{ background: '#1a1a1a' }}>Select a service...</option>
-                            {services.map(s => <option key={s} value={s} style={{ background: '#1a1a1a' }}>{s}</option>)}
-                          </select>
-                        </div>
+                          <div>
+                            <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: 800, color: 'var(--color-text-muted)', marginBottom: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.1em' }}>Message / Goals</label>
+                            <textarea
+                              name="message"
+                              placeholder="Describe your vision, timeline, and budget..."
+                              value={form.message}
+                              onChange={handleChange}
+                              className="form-input"
+                              required
+                              rows={5}
+                              style={{ resize: 'none' }}
+                            />
+                          </div>
 
-                        <div>
-                          <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 600, color: 'var(--color-text-secondary)', marginBottom: '0.5rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Message *</label>
-                          <textarea
-                            name="message"
-                            placeholder="Tell us about your project, goals, timeline, and budget..."
-                            value={form.message}
-                            onChange={handleChange}
-                            className="form-input"
-                            required
-                            rows={5}
-                            style={{ resize: 'vertical' }}
-                          />
-                        </div>
-
-                        <motion.button
-                          type="submit"
-                          whileHover={{ scale: 1.02 }}
-                          whileTap={{ scale: 0.98 }}
-                          disabled={loading}
-                          className="btn-primary"
-                          style={{ width: '100%', justifyContent: 'center', fontSize: '1rem', padding: '1rem', opacity: loading ? 0.7 : 1, cursor: loading ? 'not-allowed' : 'pointer' }}
-                        >
-                          {loading ? (
-                            <>Sending<span style={{ display: 'inline-block', marginLeft: '0.5rem', animation: 'pulse-glow 1s ease infinite' }}>...</span></>
-                          ) : (
-                            <>Send Message <RiSendPlaneLine size={18} /></>
-                          )}
-                        </motion.button>
-                      </form>
-                    </>
-                  )}
+                          <motion.button
+                            type="submit"
+                            whileHover={{ scale: 1.02 }}
+                            whileTap={{ scale: 0.98 }}
+                            disabled={loading}
+                            className="btn-primary"
+                            style={{ width: '100%', justifyContent: 'center', marginTop: '1rem', height: '56px' }}
+                          >
+                            {loading ? (
+                              <motion.div animate={{ opacity: [0.5, 1, 0.5] }} transition={{ repeat: Infinity, duration: 1.5 }}>Processing Request...</motion.div>
+                            ) : (
+                              <>Initiate Project <RiSendPlaneLine size={20} /></>
+                            )}
+                          </motion.button>
+                        </form>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </div>
               </AnimatedSection>
             </div>

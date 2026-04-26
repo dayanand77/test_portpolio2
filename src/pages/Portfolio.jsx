@@ -33,48 +33,51 @@ function ProjectCard({ project }) {
     >
       <Link to={`/portfolio/${project.id}`} style={{ textDecoration: 'none', display: 'block' }}>
         {/* Image Area */}
-        <div style={{ height: '220px', background: project.gradient, position: 'relative', overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          <div style={{ width: '64px', height: '64px', borderRadius: '16px', background: `${project.accent}20`, border: `1px solid ${project.accent}40`, display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'transform 0.4s ease', transform: hovered ? 'scale(1.15)' : 'scale(1)' }}>
-            <RiCodeSSlashLine size={30} color={project.accent} />
+        <div style={{ height: '240px', background: project.gradient, position: 'relative', overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <div style={{ width: '72px', height: '72px', borderRadius: '20px', background: `${project.accent}15`, border: `1px solid ${project.accent}30`, display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'transform 0.5s var(--transition-cinematic)', transform: hovered ? 'scale(1.2) rotate(5deg)' : 'scale(1)' }}>
+            <RiCodeSSlashLine size={32} color={project.accent} />
           </div>
 
           {/* Hover Overlay */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: hovered ? 1 : 0 }}
-            transition={{ duration: 0.3 }}
+            transition={{ duration: 0.4 }}
             style={{
               position: 'absolute', inset: 0,
-              background: 'rgba(0,0,0,0.7)',
-              backdropFilter: 'blur(4px)',
+              background: 'rgba(5,5,5,0.85)',
+              backdropFilter: 'blur(8px)',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
             }}
           >
             <span style={{
-              display: 'flex', alignItems: 'center', gap: '0.5rem',
-              color: '#fff', fontWeight: 700, fontSize: '0.95rem',
-              background: 'var(--color-accent)', padding: '0.75rem 1.5rem', borderRadius: '8px',
+              display: 'flex', alignItems: 'center', gap: '0.75rem',
+              color: '#fff', fontWeight: 800, fontSize: '0.9rem',
+              background: 'var(--color-accent)', padding: '0.875rem 1.75rem', borderRadius: '10px',
               fontFamily: 'var(--font-body)',
+              boxShadow: '0 8px 30px rgba(229,9,20,0.4)',
+              transform: hovered ? 'translateY(0)' : 'translateY(20px)',
+              transition: 'transform 0.4s var(--transition-cinematic)'
             }}>
-              View Case Study <RiArrowRightLine size={16} />
+              View Case Study <RiArrowRightLine size={18} />
             </span>
           </motion.div>
 
           <span style={{
-            position: 'absolute', top: '1rem', right: '1rem',
-            background: `${project.accent}20`, border: `1px solid ${project.accent}40`, color: project.accent,
-            fontSize: '0.7rem', fontWeight: 700, padding: '0.25rem 0.75rem', borderRadius: '20px',
-            letterSpacing: '0.05em', textTransform: 'uppercase',
+            position: 'absolute', top: '1.25rem', right: '1.25rem',
+            background: 'rgba(0,0,0,0.5)', backdropFilter: 'blur(10px)', border: `1px solid ${project.accent}40`, color: '#fff',
+            fontSize: '0.65rem', fontWeight: 800, padding: '0.35rem 0.85rem', borderRadius: '30px',
+            letterSpacing: '0.1em', textTransform: 'uppercase',
           }}>{project.category}</span>
         </div>
 
         {/* Content */}
-        <div className="glass-card" style={{ borderTopLeftRadius: 0, borderTopRightRadius: 0, borderTop: 'none', padding: '1.5rem' }}>
-          <h3 style={{ fontFamily: 'var(--font-heading)', fontWeight: 700, fontSize: '1.15rem', marginBottom: '0.5rem', color: '#fff' }}>{project.title}</h3>
-          <p style={{ color: 'var(--color-text-secondary)', fontSize: '0.875rem', lineHeight: 1.65, marginBottom: '1rem' }}>{project.desc}</p>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
+        <div className="glass-card" style={{ borderTopLeftRadius: 0, borderTopRightRadius: 0, borderTop: 'none', padding: '2rem' }}>
+          <h3 style={{ fontFamily: 'var(--font-heading)', fontWeight: 800, fontSize: '1.3rem', marginBottom: '0.75rem', color: '#fff' }}>{project.title}</h3>
+          <p style={{ color: 'var(--color-text-secondary)', fontSize: '0.95rem', lineHeight: 1.7, marginBottom: '1.5rem' }}>{project.desc}</p>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
             {project.tags.map(tag => (
-              <span key={tag} style={{ padding: '0.2rem 0.6rem', borderRadius: '4px', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.08)', color: 'var(--color-text-muted)', fontSize: '0.72rem', fontWeight: 600 }}>{tag}</span>
+              <span key={tag} style={{ padding: '0.3rem 0.75rem', borderRadius: '6px', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.06)', color: 'rgba(255,255,255,0.5)', fontSize: '0.75rem', fontWeight: 700 }}>{tag}</span>
             ))}
           </div>
         </div>
@@ -95,7 +98,7 @@ export default function Portfolio() {
       <title>Portfolio — ApexBuild</title>
 
       {/* Page Hero */}
-      <section style={{ paddingTop: '140px', paddingBottom: '80px', position: 'relative' }} className="bg-hero-gradient">
+      <section id="portfolio" style={{ paddingTop: '140px', paddingBottom: '80px', position: 'relative' }} className="bg-hero-gradient">
         <div className="container">
           <AnimatedSection>
             <span className="section-label">Our Work</span>
@@ -135,12 +138,26 @@ export default function Portfolio() {
           </AnimatedSection>
 
           <motion.div
-            layout
-            style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '1.5rem' }}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: false }}
+            variants={{
+              visible: { transition: { staggerChildren: 0.1 } }
+            }}
+            style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '2rem' }}
           >
             <AnimatePresence mode="popLayout">
-              {filtered.map(project => (
-                <ProjectCard key={project.id} project={project} />
+              {filtered.map((project, i) => (
+                <motion.div
+                  key={project.id}
+                  variants={{
+                    hidden: { opacity: 0, y: 30 },
+                    visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] } }
+                  }}
+                  layout
+                >
+                  <ProjectCard project={project} />
+                </motion.div>
               ))}
             </AnimatePresence>
           </motion.div>

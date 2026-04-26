@@ -39,7 +39,7 @@ export default function Blog() {
       <title>Blog — ApexBuild</title>
 
       {/* Hero */}
-      <section style={{ paddingTop: '140px', paddingBottom: '80px', position: 'relative' }} className="bg-hero-gradient">
+      <section id="blog" style={{ paddingTop: '140px', paddingBottom: '80px', position: 'relative' }} className="bg-hero-gradient">
         <div className="container">
           <AnimatedSection>
             <span className="section-label">Insights</span>
@@ -98,50 +98,62 @@ export default function Blog() {
               No articles found matching your search.
             </div>
           ) : (
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '1.5rem' }}>
+            <motion.div 
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: false, margin: '-100px' }}
+              variants={{
+                visible: { transition: { staggerChildren: 0.1 } }
+              }}
+              style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '2rem' }}
+            >
               {filtered.map((post, i) => {
                 const accent = accentsByCategory[post.category] || 'var(--color-accent)'
                 return (
-                  <AnimatedSection key={post.id} delay={i * 0.08}>
+                  <motion.div 
+                    key={post.id}
+                    variants={{
+                      hidden: { opacity: 0, y: 30 },
+                      visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] } }
+                    }}
+                  >
                     <motion.div
-                      whileHover={{ y: -8 }}
-                      transition={{ duration: 0.3 }}
-                      className="glass-card"
-                      style={{ overflow: 'hidden', cursor: 'pointer', height: '100%', display: 'flex', flexDirection: 'column' }}
+                      whileHover={{ y: -12, scale: 1.02 }}
+                      transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                      className="glass-card card-hover"
+                      style={{ overflow: 'hidden', cursor: 'pointer', height: '100%', display: 'flex', flexDirection: 'column', borderTop: `2px solid ${accent}40` }}
                     >
-                      {/* Category Banner */}
-                      <div style={{ height: '8px', background: `linear-gradient(90deg, ${accent}, transparent)` }} />
-                      <div style={{ padding: '1.75rem', flex: 1, display: 'flex', flexDirection: 'column' }}>
+                      <div style={{ padding: '2rem', flex: 1, display: 'flex', flexDirection: 'column' }}>
                         {/* Meta */}
-                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1rem' }}>
-                          <span style={{ background: `${accent}18`, border: `1px solid ${accent}30`, color: accent, fontSize: '0.72rem', fontWeight: 700, padding: '0.25rem 0.75rem', borderRadius: '20px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.25rem' }}>
+                          <span style={{ background: `${accent}15`, border: `1px solid ${accent}30`, color: accent, fontSize: '0.7rem', fontWeight: 800, padding: '0.4rem 1rem', borderRadius: '30px', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
                             {post.category}
                           </span>
-                          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', color: 'var(--color-text-muted)', fontSize: '0.78rem' }}>
-                            <span style={{ display: 'flex', alignItems: 'center', gap: '0.3rem' }}><RiCalendarLine size={12} />{post.date}</span>
-                            <span style={{ display: 'flex', alignItems: 'center', gap: '0.3rem' }}><RiTimeLine size={12} />{post.readTime}</span>
+                          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', color: 'var(--color-text-muted)', fontSize: '0.8rem', fontWeight: 600 }}>
+                            <RiCalendarLine size={14} />
+                            <span>{post.date}</span>
                           </div>
                         </div>
 
-                        <h3 style={{ fontFamily: 'var(--font-heading)', fontWeight: 800, fontSize: '1.1rem', lineHeight: 1.35, marginBottom: '0.75rem', color: '#fff' }}>{post.title}</h3>
-                        <p style={{ color: 'var(--color-text-secondary)', fontSize: '0.875rem', lineHeight: 1.7, flex: 1 }}>{post.excerpt}</p>
+                        <h3 style={{ fontFamily: 'var(--font-heading)', fontWeight: 800, fontSize: '1.25rem', lineHeight: 1.3, marginBottom: '1rem', color: '#fff' }}>{post.title}</h3>
+                        <p style={{ color: 'var(--color-text-secondary)', fontSize: '0.95rem', lineHeight: 1.7, flex: 1, marginBottom: '1.5rem' }}>{post.excerpt}</p>
 
                         {/* Tags */}
-                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', margin: '1.25rem 0' }}>
+                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '2rem' }}>
                           {post.tags.map(tag => (
-                            <span key={tag} style={{ padding: '0.2rem 0.6rem', borderRadius: '4px', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.08)', color: 'var(--color-text-muted)', fontSize: '0.72rem', fontWeight: 600 }}>#{tag}</span>
+                            <span key={tag} style={{ padding: '0.35rem 0.85rem', borderRadius: '8px', background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.06)', color: 'rgba(255,255,255,0.4)', fontSize: '0.75rem', fontWeight: 700 }}>#{tag}</span>
                           ))}
                         </div>
 
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', color: accent, fontSize: '0.85rem', fontWeight: 700, marginTop: 'auto', cursor: 'pointer' }}>
-                          Read Article <RiArrowRightLine size={15} />
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: accent, fontSize: '0.9rem', fontWeight: 800, marginTop: 'auto', transition: 'gap 0.3s ease' }}>
+                          Read Article <RiArrowRightLine size={18} />
                         </div>
                       </div>
                     </motion.div>
-                  </AnimatedSection>
+                  </motion.div>
                 )
               })}
-            </div>
+            </motion.div>
           )}
         </div>
       </section>

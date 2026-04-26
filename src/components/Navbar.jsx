@@ -1,26 +1,40 @@
 import { useState, useEffect } from 'react'
-import { Link, NavLink, useLocation } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { HiMenuAlt3, HiX } from 'react-icons/hi'
 import { RiCodeSSlashLine } from 'react-icons/ri'
 
 const navLinks = [
-  { label: 'Home', path: '/' },
-  { label: 'About', path: '/about' },
-  { label: 'Services', path: '/services' },
-  { label: 'Portfolio', path: '/portfolio' },
-  { label: 'Testimonials', path: '/testimonials' },
-  { label: 'Blog', path: '/blog' },
-  { label: 'Contact', path: '/contact' },
+  { label: 'Home', id: 'home' },
+  { label: 'About', id: 'about' },
+  { label: 'Services', id: 'services' },
+  { label: 'Portfolio', id: 'portfolio' },
+  { label: 'Testimonials', id: 'testimonials' },
+  { label: 'Blog', id: 'blog' },
+  { label: 'Contact', id: 'contact' },
 ]
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
+  const [activeSection, setActiveSection] = useState('home')
   const location = useLocation()
+  const navigate = useNavigate()
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 40)
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 40)
+
+      const sections = navLinks.map(link => document.getElementById(link.id))
+      const scrollPos = window.scrollY + 120 
+
+      sections.forEach((section, i) => {
+        if (section && scrollPos >= section.offsetTop && scrollPos < section.offsetTop + section.offsetHeight) {
+          setActiveSection(navLinks[i].id)
+        }
+      })
+    }
+
     window.addEventListener('scroll', handleScroll)
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
@@ -29,90 +43,112 @@ export default function Navbar() {
     setMenuOpen(false)
   }, [location])
 
+  const scrollToSection = (id) => {
+    if (location.pathname !== '/') {
+      navigate('/')
+      setTimeout(() => {
+        const el = document.getElementById(id)
+        if (el) el.scrollIntoView({ behavior: 'smooth' })
+      }, 100)
+    } else {
+      const el = document.getElementById(id)
+      if (el) el.scrollIntoView({ behavior: 'smooth' })
+    }
+    setMenuOpen(false)
+  }
+
   return (
     <>
       <motion.header
         initial={{ y: -80, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.6, ease: [0.4, 0, 0.2, 1] }}
+        transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
         style={{
           position: 'fixed',
           top: 0, left: 0, right: 0,
           zIndex: 1000,
-          transition: 'all 0.4s ease',
+          transition: 'all 0.5s var(--transition-cinematic)',
           background: scrolled
-            ? 'rgba(8,8,8,0.92)'
+            ? 'rgba(5,5,5,0.85)'
             : 'transparent',
-          backdropFilter: scrolled ? 'blur(20px)' : 'none',
-          borderBottom: scrolled ? '1px solid rgba(255,255,255,0.06)' : '1px solid transparent',
+          backdropFilter: scrolled ? 'blur(20px) saturate(180%)' : 'none',
+          borderBottom: scrolled ? '1px solid rgba(255,255,255,0.08)' : '1px solid transparent',
         }}
       >
-        <div className="container" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: '72px' }}>
+        <div className="container" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: scrolled ? '64px' : '88px', transition: 'height 0.4s ease' }}>
           {/* Logo */}
-          <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', textDecoration: 'none' }}>
+          <Link to="/" onClick={(e) => { e.preventDefault(); scrollToSection('home'); }} style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', textDecoration: 'none' }}>
             <div style={{
-              width: '36px', height: '36px',
+              width: '40px', height: '40px',
               background: 'var(--color-accent)',
-              borderRadius: '8px',
+              borderRadius: '10px',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
+              boxShadow: scrolled ? '0 0 20px rgba(229,9,20,0.4)' : 'none',
+              transition: 'all 0.4s ease'
             }}>
-              <RiCodeSSlashLine size={20} color="#fff" />
+              <RiCodeSSlashLine size={24} color="#fff" />
             </div>
             <span style={{
               fontFamily: 'var(--font-heading)',
-              fontWeight: 800,
-              fontSize: '1.3rem',
+              fontWeight: 900,
+              fontSize: '1.4rem',
               color: '#fff',
-              letterSpacing: '-0.03em',
+              letterSpacing: '-0.04em',
             }}>
               APEX<span style={{ color: 'var(--color-accent)' }}>BUILD</span>
             </span>
           </Link>
 
           {/* Desktop Nav */}
-          <nav style={{ display: 'flex', alignItems: 'center', gap: '0.25rem' }}
-               className="hide-mobile">
+          <nav style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }} className="hide-mobile">
             {navLinks.map(link => (
-              <NavLink
-                key={link.path}
-                to={link.path}
-                end={link.path === '/'}
-                style={({ isActive }) => ({
-                  padding: '0.5rem 0.875rem',
-                  borderRadius: '6px',
-                  fontSize: '0.875rem',
-                  fontWeight: 500,
-                  textDecoration: 'none',
-                  color: isActive ? 'var(--color-accent)' : 'rgba(255,255,255,0.7)',
-                  transition: 'all 0.2s ease',
-                  background: isActive ? 'rgba(229,9,20,0.08)' : 'transparent',
-                })}
+              <button
+                key={link.id}
+                onClick={() => scrollToSection(link.id)}
+                style={{
+                  padding: '0.5rem 1rem',
+                  borderRadius: '8px',
+                  fontSize: '0.85rem',
+                  fontWeight: 700,
+                  border: 'none',
+                  cursor: 'pointer',
+                  color: activeSection === link.id ? '#fff' : 'rgba(255,255,255,0.5)',
+                  transition: 'all 0.3s var(--transition-cinematic)',
+                  background: activeSection === link.id ? 'rgba(229,9,20,0.15)' : 'transparent',
+                  position: 'relative'
+                }}
               >
                 {link.label}
-              </NavLink>
+                {activeSection === link.id && (
+                  <motion.div 
+                    layoutId="active-indicator"
+                    style={{ position: 'absolute', bottom: '0', left: '15%', right: '15%', height: '2px', background: 'var(--color-accent)', borderRadius: '2px' }}
+                  />
+                )}
+              </button>
             ))}
           </nav>
 
           {/* CTA + Burger */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-            <Link to="/contact" className="btn-primary hide-mobile" style={{ padding: '0.6rem 1.4rem', fontSize: '0.85rem' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem' }}>
+            <button onClick={() => scrollToSection('contact')} className="btn-primary hide-mobile" style={{ padding: '0.7rem 1.75rem', fontSize: '0.85rem', borderRadius: '10px' }}>
               Start a Project
-            </Link>
+            </button>
             <button
               onClick={() => setMenuOpen(!menuOpen)}
               className="show-mobile"
               style={{
-                background: 'transparent',
+                background: 'rgba(255,255,255,0.05)',
                 border: '1px solid rgba(255,255,255,0.1)',
-                borderRadius: '8px',
-                padding: '0.5rem',
+                borderRadius: '10px',
+                padding: '0.6rem',
                 cursor: 'pointer',
                 color: '#fff',
                 display: 'flex', alignItems: 'center',
               }}
               aria-label="Toggle menu"
             >
-              {menuOpen ? <HiX size={22} /> : <HiMenuAlt3 size={22} />}
+              {menuOpen ? <HiX size={24} /> : <HiMenuAlt3 size={24} />}
             </button>
           </div>
         </div>
@@ -125,58 +161,58 @@ export default function Navbar() {
             initial={{ opacity: 0, x: '100%' }}
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: '100%' }}
-            transition={{ duration: 0.3, ease: [0.4, 0, 0.2, 1] }}
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
             style={{
               position: 'fixed',
               top: 0, right: 0, bottom: 0,
-              width: '280px',
-              background: 'rgba(10,10,10,0.98)',
-              backdropFilter: 'blur(20px)',
-              borderLeft: '1px solid rgba(255,255,255,0.06)',
+              width: 'min(300px, 80vw)',
+              background: 'rgba(5,5,5,0.98)',
+              backdropFilter: 'blur(30px)',
+              borderLeft: '1px solid rgba(255,255,255,0.1)',
               zIndex: 999,
               display: 'flex',
               flexDirection: 'column',
-              padding: '5rem 2rem 2rem',
-              gap: '0.5rem',
+              padding: '6rem 2rem 2rem',
+              gap: '0.75rem',
             }}
           >
             {navLinks.map((link, i) => (
               <motion.div
-                key={link.path}
+                key={link.id}
                 initial={{ opacity: 0, x: 20 }}
                 animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: i * 0.06 }}
+                transition={{ delay: i * 0.05 }}
               >
-                <NavLink
-                  to={link.path}
-                  end={link.path === '/'}
-                  style={({ isActive }) => ({
+                <button
+                  onClick={() => scrollToSection(link.id)}
+                  style={{
                     display: 'block',
-                    padding: '0.875rem 1rem',
-                    borderRadius: '8px',
-                    fontSize: '1rem',
-                    fontWeight: 500,
-                    textDecoration: 'none',
-                    color: isActive ? 'var(--color-accent)' : 'rgba(255,255,255,0.8)',
-                    background: isActive ? 'rgba(229,9,20,0.08)' : 'transparent',
-                    borderLeft: isActive ? '2px solid var(--color-accent)' : '2px solid transparent',
-                    transition: 'all 0.2s ease',
-                  })}
+                    width: '100%',
+                    textAlign: 'left',
+                    padding: '1rem',
+                    borderRadius: '12px',
+                    fontSize: '1.1rem',
+                    fontWeight: 700,
+                    border: 'none',
+                    cursor: 'pointer',
+                    color: activeSection === link.id ? 'var(--color-accent)' : 'rgba(255,255,255,0.7)',
+                    background: activeSection === link.id ? 'rgba(229,9,20,0.1)' : 'transparent',
+                    transition: 'all 0.3s ease',
+                  }}
                 >
                   {link.label}
-                </NavLink>
+                </button>
               </motion.div>
             ))}
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4 }} style={{ marginTop: 'auto' }}>
-              <Link to="/contact" className="btn-primary" style={{ width: '100%', justifyContent: 'center' }}>
+              <button onClick={() => scrollToSection('contact')} className="btn-primary" style={{ width: '100%', justifyContent: 'center' }}>
                 Start a Project
-              </Link>
+              </button>
             </motion.div>
           </motion.div>
         )}
       </AnimatePresence>
 
-      {/* Mobile menu backdrop */}
       <AnimatePresence>
         {menuOpen && (
           <motion.div
@@ -186,7 +222,8 @@ export default function Navbar() {
             onClick={() => setMenuOpen(false)}
             style={{
               position: 'fixed', inset: 0, zIndex: 998,
-              background: 'rgba(0,0,0,0.6)',
+              background: 'rgba(0,0,0,0.7)',
+              backdropFilter: 'blur(4px)'
             }}
           />
         )}

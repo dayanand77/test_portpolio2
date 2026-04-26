@@ -120,7 +120,7 @@ export default function CaseStudy() {
       {/* Results Metrics */}
       <section style={{ background: 'rgba(255,255,255,0.02)', borderTop: '1px solid rgba(255,255,255,0.05)', borderBottom: '1px solid rgba(255,255,255,0.05)', padding: '50px 0' }}>
         <div className="container">
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: '1.5rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: '1.5rem' }}>
             {study.results.map((r, i) => (
               <AnimatedSection key={r.label} delay={i * 0.1}>
                 <div style={{ textAlign: 'center', padding: '1.5rem' }}>
